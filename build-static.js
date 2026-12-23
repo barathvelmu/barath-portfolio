@@ -77,5 +77,28 @@ for (const [id, cards] of Object.entries(blocks)) {
   if (!re.test(html)) throw new Error(`container #${id} not found in index.html`);
   html = html.replace(re, (m, open, close) => `${open}${cards.join("")}${close}`);
 }
-fs.writeFileSync('index.html', html);
-console.log(Object.entries(blocks).map(([k, v]) => `${k}: ${v.length} cards`).join('\n'));
+// Bake the current GoatCounter total into the footer so the number is fresh even
+// when a visitor's browser blocks the live fetch.
+async function bakeVisitCount(html) {
+  const re = /(<span id="gc-visits"[^>]*><strong>)(\d[\d,]*)(<\/strong>)/;
+  const m = html.match(re);
+  if (!m) throw new Error('visit counter element not found in index.html');
+  try {
+    const res = await fetch('https://barathvelmu.goatcounter.com/counter/TOTAL.json');
+    const count = Number(String((await res.json()).count).replace(/,/g, ''));
+    const baked = Number(m[2].replace(/,/g, ''));
+    if (Number.isFinite(count) && count > baked) {
+      console.log(`visit count: ${baked} -> ${count}`);
+      return html.replace(re, `$1${count.toLocaleString('en-US')}$3`);
+    }
+    console.log(`visit count: kept ${baked} (live total ${count})`);
+  } catch (error) {
+    console.log(`visit count: kept ${m[2]} (fetch failed: ${error.message})`);
+  }
+  return html;
+}
+
+bakeVisitCount(html).then((out) => {
+  fs.writeFileSync('index.html', out);
+  console.log(Object.entries(blocks).map(([k, v]) => `${k}: ${v.length} cards`).join('\n'));
+});

@@ -29,9 +29,10 @@ async function loadVisitCount() {
   if (!element) return;
 
   const cacheKey = 'portfolio-visit-count';
+  const baked = Number(element.textContent.replace(/,/g, '')) || 0;
   try {
     const cached = Number(localStorage.getItem(cacheKey));
-    if (cached > 0) element.textContent = cached.toLocaleString();
+    if (cached > baked) element.textContent = cached.toLocaleString();
   } catch (error) {}
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
