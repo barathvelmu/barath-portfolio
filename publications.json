@@ -32,7 +32,7 @@
       "award": "",
       "summary": "Developed a YOLOv8-based offshore turbine damage detection system with 96.5% F1 on severe defects, projected to save $3.4M over 25 years for a 100-turbine wind farm.",
       "links": {
-        "pdf": "https://drive.google.com/file/d/130VYphYyjTuNpCSqaGNk6rHCs9wSYiql/view?usp=sharing"
+        "pdf": "reports/offshore-wind-turbine-damage-detection.pdf"
       }
     },
     {
@@ -49,7 +49,7 @@
       "award": "",
       "summary": "Developed adaptive budget-aware algorithms for online ad allocation, narrowing the optimality gap to 4.5% on a 100k-impression dataset.",
       "links": {
-        "pdf": "https://drive.google.com/file/d/1U9YngY8R3Z3zzTd20HFU6zr1FTvtqy5T/view?usp=sharing"
+        "pdf": "reports/online-budget-aware-ad-allocation.pdf"
       }
     },
     {
@@ -65,7 +65,7 @@
       "award": "",
       "summary": "Applied L1 (lasso) and group lasso methods to prune DistilGPT2 (82M parameters) using the WikiText-2 dataset, reducing parameter count while maintaining perplexity.",
       "links": {
-        "pdf": "https://drive.google.com/file/d/1fueKZ8FnQjAPpEE-3pHHr58KQWM0y6re/view?usp=sharing"
+        "pdf": "reports/sparse-optimization-llm-compression.pdf"
       }
     },
     {
@@ -83,7 +83,7 @@
       "award": "",
       "summary": "Built and benchmarked real-vs-AI artwork classifiers using custom CNNs and pretrained vision models (CNNs, ResNet) on a 21k-image dataset, achieving high-accuracy discrimination for art-fraud detection.",
       "links": {
-        "pdf": "https://drive.google.com/file/d/1LYP2BT3SwUHfM1nobXHwkq99PTjuqsIe/view?usp=sharing"
+        "pdf": "reports/detecting-ai-generated-art.pdf"
       }
     },
     {

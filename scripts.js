@@ -107,7 +107,9 @@ function loadPublications() {
     .catch((error) => {
       console.error('Error loading publications:', error);
       const container = document.getElementById('publications-container');
-      if (container) container.textContent = `Error loading publications: ${error.message}`;
+      if (container && container.children.length === 0) {
+        container.textContent = `Error loading publications: ${error.message}`;
+      }
     });
 }
 
